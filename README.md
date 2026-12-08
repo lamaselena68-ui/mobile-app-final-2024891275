@@ -41,6 +41,8 @@ Recipe Explorer uses TheMealDB API to display meal categories and recipes. Users
 3. Open the project folder in VS Code.
 4. Open the terminal and run:
 
+For iOS, open the project on macOS with Xcode installed and run `flutter run` using an available iOS simulator.
+
 ```bash
 flutter pub get
 ```
