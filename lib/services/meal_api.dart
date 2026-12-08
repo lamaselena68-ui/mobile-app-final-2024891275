@@ -9,10 +9,15 @@ class MealApi {
   static const String baseUrl =
       'https://www.themealdb.com/api/json/v1/1';
 
+  final http.Client client;
+
+  MealApi({http.Client? client})
+      : client = client ?? http.Client();
+
   // 1. Fetch all meal categories
   Future<List<Category>> fetchCategories() async {
     final url = Uri.parse('$baseUrl/categories.php');
-    final response = await http.get(url);
+    final response = await client.get(url);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to load categories');
@@ -31,7 +36,7 @@ class MealApi {
     final url = Uri.parse('$baseUrl/filter.php')
         .replace(queryParameters: {'c': category});
 
-    final response = await http.get(url);
+    final response = await client.get(url);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to load meals');
@@ -54,7 +59,7 @@ class MealApi {
     final url = Uri.parse('$baseUrl/lookup.php')
         .replace(queryParameters: {'i': mealId});
 
-    final response = await http.get(url);
+    final response = await client.get(url);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to load meal details');
@@ -75,7 +80,7 @@ class MealApi {
     final url = Uri.parse('$baseUrl/search.php')
         .replace(queryParameters: {'s': query});
 
-    final response = await http.get(url);
+    final response = await client.get(url);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to search meals');
@@ -96,7 +101,7 @@ class MealApi {
   // 5. Fetch one random meal
   Future<Meal> fetchRandomMeal() async {
     final url = Uri.parse('$baseUrl/random.php');
-    final response = await http.get(url);
+    final response = await client.get(url);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to load random meal');
