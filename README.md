@@ -27,7 +27,7 @@ Recipe Explorer uses TheMealDB API to display meal categories and recipes. Users
 
 ## Technologies Used
 
-- Flutter 3.50.1 (Stable)
+- Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
 - Dart 3.14.0
 - Material UI
 - TheMealDB API
